@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rwopod
+  labels:
+    app: rwopod
+spec:
+  containers:
+    - name: myfrontend
+      image: nginx
+      ports:
+        - containerPort: 80
+      volumeMounts:
+      - mountPath: "/var/www/html"
+        name: myvol
+  volumes:
+    - name: myvol
+      persistentVolumeClaim:
+        claimName: rwopvc

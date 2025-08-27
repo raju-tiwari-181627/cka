@@ -1,0 +1,4 @@
+cat TEST/ config file
+view the current config file : kubectl config view
+
+compair the two files 
